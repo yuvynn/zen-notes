@@ -32,6 +32,49 @@ const HOME = Services.dirsvc.get("Home", Ci.nsIFile).path;
 const PREF_FOLDER = "zen-notes.folder";
 const PREF_THEME = "zen-notes.theme";
 const PREF_FONT = "zen-notes.font";
+const PREF_WELCOMED = "zen-notes.welcomed";
+const WELCOME_NOTE_TITLE = "Welcome to Zen Notes";
+const WELCOME_NOTE_BODY = `A fast, distraction-free markdown space built right into Zen Browser.
+
+## Quick Shortcuts
+
+- **New Note:** Press \`Ctrl + /\` (\`⌘ + /\` on macOS) or \`Ctrl + Alt + N\` (\`⌘ + Option + N\`), or click **+** in the sidebar and pick **New Note**.
+- **All Notes:** Press \`Ctrl + Alt + L\` (\`⌘ + Option + L\`) or open the **Notes** tab in Zen's Library.
+- **Note About This Page:** Right-click any tab or page and choose **New note about this page** to save the \`source:\` URL automatically.
+
+---
+
+## Writing & Formatting
+
+Just type markdown as you go, or use the shortcuts you already know:
+
+- **Bold** (\`Ctrl + B\`), *Italic* (\`Ctrl + I\`), <u>Underline</u> (\`Ctrl + U\`)
+- ~~Strikethrough~~ (\`Ctrl + Shift + S\`) and \`Inline Code\` (\`Ctrl + E\`)
+- **Headings:** Start a line with \`# \`, \`## \`, or \`### \`
+- **Reorder anything:** Hover over a block and drag its handle to move it around.
+
+### Lists & Checklists
+
+1. Numbered lists (\`1. \`)
+2. Bulleted lists (\`- \`)
+
+- [x]  Checklists (\`[] \`)
+- [ ]  Click to check this off
+
+---
+
+## Media & Links
+
+- **Images & Videos:** Paste or drag-and-drop files straight into your note. They are saved automatically in an \`attachments/\` folder next to your note.
+- **YouTube & Link Previews:** Drop in a YouTube link for an inline player, or paste any URL for a clean preview card.
+
+---
+
+## Plain Files & Live Sync
+
+- Your notes live as plain \`.md\` files in \`%USERPROFILE%\\Zen Notes\` (Windows) or \`~/Zen Notes\` (macOS).
+- **Works with Obsidian:** Edit a note in Obsidian or any text editor, and open tabs in Zen reload live.
+- **Handy actions:** Copy as Markdown, Open in Obsidian, Show in Explorer or Finder, and switch between Light, Dark, or System themes anytime.`;
 const WATCH_INTERVAL_MS = 1500;
 const ATTACHMENT_CHUNK = 512 * 1024;
 const PREVIEW_TTL_MS = 7 * 86400 * 1000;
@@ -158,6 +201,7 @@ class ZenNotesStoreImpl {
   #previous = new Map();
   #previewsInFlight = new Map();
   #previewCache = null;
+  #welcomePromise = null;
 
   constructor() {
     this.#initPrefSync();
@@ -643,6 +687,28 @@ class ZenNotesStoreImpl {
     } catch {
       return [];
     }
+  }
+
+  /**
+   * Create (or locate) the Welcome note once on first install and return it
+   * so the caller can open it in a tab. Subsequent calls or windows return null.
+   */
+  async ensureWelcomeNote() {
+    if (this.#welcomePromise) return null;
+    if (Services.prefs.getBoolPref(PREF_WELCOMED, false)) return null;
+    this.#welcomePromise = (async () => {
+      Services.prefs.setBoolPref(PREF_WELCOMED, true);
+      const { notes } = await this.cmdList();
+      const existing = notes.find(
+        (n) => n.title.toLowerCase() === WELCOME_NOTE_TITLE.toLowerCase()
+      );
+      if (existing) return existing;
+      return this.cmdCreate({
+        title: WELCOME_NOTE_TITLE,
+        body: WELCOME_NOTE_BODY,
+      });
+    })();
+    return this.#welcomePromise;
   }
 
   /**

@@ -675,8 +675,13 @@ function initBrowserUI() {
   setupNoteTabs(cleanups);
   setupUrlbarFormatting(cleanups);
   setupThemeSync(cleanups);
-  // Warm up notes folder & watcher cleanly
+  // Warm up notes folder & watcher cleanly, and open the Welcome note on first install
   ZenNotesStore.notesFolder().catch(() => {});
+  ZenNotesStore.ensureWelcomeNote?.()
+    .then((note) => {
+      if (note?.id) openNote(note.id);
+    })
+    .catch(() => {});
 }
 
 if (gBrowserInit.delayedStartupFinished) {
