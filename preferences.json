@@ -1,0 +1,29 @@
+[
+  {
+    "type": "separator",
+    "label": "Zen Notes"
+  },
+  {
+    "type": "string",
+    "label": "Notes folder (leave blank for default ~/Zen Notes)",
+    "property": "zen-notes.folder",
+    "placeholder": "Zen Notes"
+  },
+  {
+    "type": "dropdown",
+    "label": "Note appearance",
+    "property": "zen-notes.theme",
+    "defaultValue": "system",
+    "options": [
+      { "label": "System", "value": "system" },
+      { "label": "Light", "value": "light" },
+      { "label": "Dark", "value": "dark" }
+    ]
+  },
+  {
+    "type": "string",
+    "label": "Editor font (Google Font or installed font name)",
+    "property": "zen-notes.font",
+    "placeholder": "Nunito (default)"
+  }
+]

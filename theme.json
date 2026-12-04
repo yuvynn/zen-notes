@@ -1,0 +1,27 @@
+{
+  "id": "zen-notes",
+  "name": "Zen Notes",
+  "description": "Arc-style markdown notes for Zen Browser — opens as tabs, saves as .md files, and adds a Notes tab to Zen's Library.",
+  "author": "Rudra Chavda",
+  "version": "2.0.0",
+  "style": {
+    "chrome": "chrome.css"
+  },
+  "scripts": {
+    "zen-notes.uc.mjs": {
+      "include": [
+        "chrome://browser/content/browser.xhtml"
+      ]
+    }
+  },
+  "tags": [
+    "notes",
+    "productivity",
+    "library",
+    "markdown"
+  ],
+  "fork": [
+    "zen"
+  ],
+  "preferences": "preferences.json"
+}

@@ -1,0 +1,34 @@
+/* Zen Notes — browser chrome styling for Sine */
+
+#zen-notes-toolbar-button {
+  list-style-image: url("chrome://sine/content/zen-notes/icons/note-icon.svg");
+  -moz-context-properties: fill, fill-opacity;
+  fill: currentColor;
+}
+
+#zen-notes-create-new,
+#zen-notes-context-new-page,
+#zen-notes-tab-context-new-page {
+  -moz-context-properties: fill, fill-opacity;
+  fill: currentColor;
+}
+
+.tabbrowser-tab[zen-note] .tab-icon-image,
+.tab-icon-image[src^="chrome://sine/content/zen-notes/icons/note"] {
+  content: url("chrome://sine/content/zen-notes/icons/note-icon.svg") !important;
+  -moz-context-properties: fill, fill-opacity;
+  fill: currentColor !important;
+  fill-opacity: 0.85;
+}
+
+#zen-notes-toolbar-panel {
+  --panel-padding: 0;
+  --panel-border-radius: 10px;
+}
+
+#zen-notes-popup-frame {
+  width: 320px;
+  height: 460px;
+  border: 0;
+  display: block;
+}

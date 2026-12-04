@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Untitled</title>
+  <link rel="icon" href="icons/note.svg">
+  <link rel="stylesheet" href="dist/note.css">
+</head>
+<body>
+  <div id="banner" hidden></div>
+  <main class="page">
+    <h1 id="title" contenteditable="plaintext-only" data-placeholder="Untitled" spellcheck="false" aria-label="Note title"></h1>
+    <div id="editor"></div>
+  </main>
+
+  <div id="gutter" class="gutter" hidden>
+    <button id="block-mover" class="mover" draggable="false" aria-label="Drag to move (⌥⇧↑ / ⌥⇧↓)" data-icon="grip"></button>
+    <button id="block-chip" class="chip" title="Text style"><span class="chip-label">Aa</span><span class="chip-caret" data-icon="chevron"></span></button>
+  </div>
+  <div id="drop-line" class="drop-line" hidden></div>
+
+  <div id="toolbar" class="toolbar" hidden>
+    <button data-cmd="h1" title="Heading 1">H1</button>
+    <button data-cmd="h2" title="Heading 2">H2</button>
+    <button data-cmd="h3" title="Heading 3">H3</button>
+    <button data-cmd="paragraph" title="Body text">Aa</button>
+    <hr class="sep">
+    <button data-cmd="bulletList" title="Bulleted list" data-icon="bullets"></button>
+    <button data-cmd="orderedList" title="Numbered list" data-icon="numbers"></button>
+    <button data-cmd="taskList" title="Checklist" data-icon="checklist"></button>
+    <hr class="sep">
+    <div class="flyout-anchor">
+      <button data-cmd="marks" title="Bold, italic, underline" class="biu" data-icon="biu"></button>
+      <div class="flyout" hidden>
+        <button data-cmd="bold" title="Bold (⌘B)"><b>B</b></button>
+        <button data-cmd="italic" title="Italic (⌘I)"><i>I</i></button>
+        <button data-cmd="underline" title="Underline (⌘U)"><u>U</u></button>
+        <button data-cmd="strike" title="Strikethrough"><s>S</s></button>
+        <button data-cmd="code" title="Inline code" class="mono">&lt;/&gt;</button>
+      </div>
+    </div>
+    <hr class="sep">
+    <button data-cmd="image" title="Insert image" data-icon="image"></button>
+    <button data-cmd="link" title="Add link (⌘K)" data-icon="link"></button>
+  </div>
+
+  <div class="tool-dock" role="toolbar" aria-label="Note actions">
+    <div class="tool-pill">
+      <div class="tool-group">
+        <button data-action="delete" data-icon="trash" title="Delete note" aria-label="Delete note"></button>
+        <button data-action="reveal" data-icon="folder" title="Show in Finder" aria-label="Show in Finder"></button>
+        <button data-action="library" data-icon="notes" title="All notes" aria-label="All notes"></button>
+      </div>
+    </div>
+    <div class="appearance-wrap">
+      <button id="appearance-button" title="Appearance" aria-label="Appearance" aria-expanded="false" data-icon="paintbrush"></button>
+      <div id="appearance-card" class="card appearance-card" hidden>
+        <h2>Appearance</h2>
+        <div class="appearance-row">
+          <span>Theme</span>
+          <div class="theme-switch" id="appearance" role="radiogroup" aria-label="Appearance">
+            <span class="theme-pill" aria-hidden="true"></span>
+            <button data-theme="system" data-icon="monitor" role="radio" title="System" aria-label="System"></button>
+            <button data-theme="light" data-icon="sun" role="radio" title="Light" aria-label="Light"></button>
+            <button data-theme="dark" data-icon="moon" role="radio" title="Dark" aria-label="Dark"></button>
+          </div>
+        </div>
+        <div class="font-field">
+          <div class="font-header">
+            <label for="font-input">Font</label>
+            <button id="font-reset" class="text-link" type="button" hidden>Reset</button>
+          </div>
+          <div class="combobox">
+            <input id="font-input" type="text" role="combobox" aria-expanded="false" aria-controls="font-list" aria-autocomplete="list" placeholder="Nunito (default)" autocomplete="off" spellcheck="false">
+            <button id="font-toggle" type="button" title="Browse fonts" aria-label="Browse fonts" data-icon="chevron"></button>
+            <div id="font-list" class="font-list" role="listbox" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="share share-wrap">
+      <button id="share-button" title="Share" aria-label="Share" aria-expanded="false" data-icon="share"></button>
+      <div id="share-card" class="card" hidden>
+        <h2>Share Note</h2>
+        <p>Notes are saved as Markdown files on your Mac.</p>
+        <div id="share-path" class="path"></div>
+        <div class="card-actions">
+          <button data-action="obsidian" class="secondary">Open in Obsidian</button>
+          <button data-action="copy" class="primary">Copy Markdown</button>
+        </div>
+        <button data-action="reveal" class="text-link">Show in Finder</button>
+      </div>
+    </div>
+  </div>
+  <div id="status" aria-live="polite"></div>
+  <input id="file-input" type="file" accept="image/*,video/mp4,video/quicktime,video/webm,.mov,.m4v" multiple hidden>
+
+  <script src="zen-notes-bridge.js"></script>
+  <script src="dist/note.js"></script>
+</body>
+</html>
